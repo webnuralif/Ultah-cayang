@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3ef">
+<title>A Little Surprise for Cayang<3</title>
+<style>
+:root{--bg:#f7f3ef;--paper:#fffdfa;--ink:#292724;--muted:#827b73;--accent:#a77b68;--line:#e9e1d9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.7}
+button{font:inherit}.wrap{width:min(1080px,90%);margin:auto}
+.gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(circle at 15% 20%,#eadbd1 0,transparent 27%),radial-gradient(circle at 85% 80%,#e8ddd4 0,transparent 25%),var(--bg);transition:opacity .9s ease,visibility .9s ease}
+.gate.hide{opacity:0;visibility:hidden;pointer-events:none}.gate-inner{max-width:600px}.gate-flower{font-size:28px;color:var(--accent);letter-spacing:.4em}.kicker{font:10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.gate h1{font-size:clamp(44px,9vw,88px);font-weight:400;line-height:1.04;margin:20px 0}.gate h1 em{font-weight:400;color:var(--accent)}.gate p{max-width:440px;margin:0 auto 30px;color:var(--muted);font-size:16px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:white;padding:13px 25px;border-radius:3px;cursor:pointer;transition:.25s}.btn:hover{background:#89624f;transform:translateY(-2px)}
+.hero{min-height:75vh;display:grid;place-items:center;text-align:center;padding:80px 20px;background:radial-gradient(circle at 15% 20%,#eadbd1 0,transparent 27%),radial-gradient(circle at 85% 80%,#e8ddd4 0,transparent 25%),var(--bg)}
+.hero h1{font-size:clamp(48px,9vw,96px);font-weight:400;line-height:1.03;margin:20px 0}.hero h1 em{font-weight:400;color:var(--accent)}.hero p{max-width:480px;margin:0 auto 25px;color:var(--muted);font-size:17px}
+section{padding:85px 0}.section-head{text-align:center;margin-bottom:38px}.section-head h2{font-size:clamp(32px,5vw,48px);font-weight:400;margin:8px 0}.section-head p{color:var(--muted);margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.photo{background:#e8dfd7;aspect-ratio:4/5;overflow:hidden;position:relative}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.photo:hover img{transform:scale(1.04)}.photo span{position:absolute;bottom:12px;left:14px;color:white;text-shadow:0 1px 8px #000;font:10px Arial,sans-serif;letter-spacing:.08em}
+.memory{background:var(--paper)}.video-box{max-width:760px;margin:auto;background:#eee5dd;padding:12px}.video-box video{display:block;width:100%;max-height:480px;background:#211e1b}.hint{text-align:center;color:var(--muted);font:11px Arial,sans-serif;margin-top:12px}
+.letter-area{max-width:720px;margin:auto}.letter{background:var(--paper);padding:clamp(28px,6vw,60px);border:1px solid var(--line);box-shadow:0 16px 50px #4c35200d;position:relative}.letter:before{content:"";position:absolute;inset:12px;border:1px solid var(--line);pointer-events:none}.letter p{white-space:pre-line;font-size:18px;position:relative}.sign{color:var(--accent);font-style:italic;text-align:right;font-size:24px}
+.music{ text-align:center;background:#eee6df}.music p{color:var(--muted)}.music-status{font:11px Arial,sans-serif;color:var(--muted);margin-top:10px}
+footer{text-align:center;padding:35px 15px;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+.heart{position:fixed;z-index:30;pointer-events:none;color:#b98978;animation:float 2.8s ease-out forwards}@keyframes float{0%{opacity:0;transform:translateY(0) scale(.7)}15%{opacity:.8}100%{opacity:0;transform:translateY(-150px) scale(1.4)}}
+.confetti{position:fixed;z-index:25;top:-15px;width:8px;height:13px;pointer-events:none;animation:fall 3.8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:700px){section{padding:65px 0}.gallery{grid-template-columns:repeat(2,1fr);gap:10px}.gallery .photo:last-child{grid-column:span 2;aspect-ratio:16/9}.hero p{font-size:15px}.letter p{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <div class="gate-flower">✳</div>
+    <div class="kicker">A little something, just for you</div>
+    <h1>For my,<br><em>Sunshine.</em></h1>
+    <p>Ada sesuatu kecil yang pengen aku tunjukkan. Semoga bisa membuat hari spesialmu jadi sedikit lebih indah.</p>
+    <button class="btn" id="openGift">A Little Surprise from Me</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="reveal visible">
+    <div class="kicker">Today is all about you</div>
+    <h1>Selamat<br><em>Ulang Tahun, Manusia Favoritku.</em></h1>
+    <p>Untuk seseorang yang membuat banyak hari terasa lebih berarti. Semoga hari ini penuh hal-hal baik, tawa, dan kebahagiaan.</p>
+    <button class="btn outline" onclick="document.querySelector('#kenangan').scrollIntoView({behavior:'smooth'})">Our little memories ↓</button>
+  </div>
+</header>
+
+<section id="kenangan">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="kicker">The little moments</div><h2>Potongan cerita kita</h2><p>Beberapa momen sederhana yang ingin selalu kuingat.</p></div>
+    <div class="gallery reveal">
+      <div class="photo"><img src="assets/foto-1.jpg" alt="Kenangan 1"><span>01 — OUR MOMENT</span></div>
+      <div class="photo"><img src="assets/foto-2.jpg" alt="Kenangan 2"><span>02 — YOUR SMILE</span></div>
+      <div class="photo"><img src="assets/foto-3.jpg" alt="Kenangan 3"><span>03 — ALWAYS</span></div>
+    </div>
+    <p class="hint">Tiga foto terbaik di galeriku saat ini.</p>
+  </div>
+</section>
+
+<section class="memory">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="kicker">Inget gk moment tahun kemarin?</div><h2>Klip penuh kenangan kita</h2><p>Satu video, banyak cerita.</p></div>
+    <div class="video-box reveal"><video controls playsinline preload="metadata" poster="assets/foto-1.jpg"><source src="assets/video-kenangan.mp4" type="video/mp4">Browser kamu tidak mendukung video.</video></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal"><div class="kicker">A note from me</div><h2>A letter for you</h2></div>
+    <div class="letter-area reveal"><div class="letter">
+      <div class="kicker">To my Cayang,</div>
+      <p>Selamat ulang tahun, Deasy Prita Rahayu.
+
+Hari ini semua tentang kamu. Makasih udah hadir dan membawa begitu banyak warna dalam hari-hari aku. Aku mungkin gk selalu pandai ngungkapin semuanya, tapi aku harap kamu tahu betapa berharganya dirimu.
+
+Semoga di usia yang baru ini, hal-hal baik semakin dekat denganmu. Semoga langkahmu selalu dimudahkan, mimpi-mimpimu satu per satu tercapai, dan kamu tidak pernah kehabisan alasan untuk tersenyum.
+
+Aku gk bisa menjanjikan semuanya akan selalu mudah, tapi aku ingin terus belajar menjadi seseorang yang bisa menemani dan mendukungmu.
+
+Makasih yah sayang udah hadir di hidup aku, aku harap selamanya.
+
+Terima kasih sudah menjadi kamu.</p>
+      <div class="sign">With love, always ♡</div>
+    </div></div>
+  </div>
+</section>
+
+<section class="music">
+  <div class="wrap reveal">
+    <div class="kicker">A song for you</div><h2 style="font-weight:400;font-size:38px;margin:8px 0">MY FAVORIT PERSON</h2>
+    <p>Semoga kamu suka lagu pilihan aku:).</p>
+    <audio id="song" controls loop preload="none"><source src="assets/lagu-kita.mp3" type="audio/mpeg">Browser tidak mendukung audio.</audio>
+    <div class="music-status" id="musicStatus">Musik dimulai setelah kamu membuka kejutan.</div>
+  </div>
+</section>
+
+<footer>MADE WITH LOVE · JUST FOR YOU, CAYANG ♡</footer>
+<script>
+const gate=document.getElementById('gate');
+const song=document.getElementById('song');
+document.getElementById('openGift').addEventListener('click',()=>{
+  gate.classList.add('hide');
+  document.body.style.overflow='';
+  song.play().then(()=>{document.getElementById('musicStatus').textContent='lopyuuuu ♡'}).catch(()=>{
+    document.getElementById('musicStatus').textContent='Tekan tombol play pada pemutar musik untuk mendengarkan lagu ♡';
+  });
+  launchConfetti();
+  setTimeout(()=>document.querySelector('#kenangan').scrollIntoView({behavior:'smooth'}),900);
+});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));
+function launchConfetti(){
+  const symbols=['♥','✦','✧','•'];
+  for(let i=0;i<42;i++){
+    const el=document.createElement('span');el.className='confetti';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+'vw';el.style.color=['#a77b68','#c9a994','#d8b7a5','#9c887b'][Math.floor(Math.random()*4)];
+    el.style.fontSize=(10+Math.random()*15)+'px';el.style.animationDelay=(Math.random()*.8)+'s';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),4800);
+  }
+}
+document.addEventListener('click',e=>{if(e.target.closest('button')){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=(e.clientX-8)+'px';h.style.top=(e.clientY-8)+'px';h.style.fontSize=(14+Math.random()*14)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),2900)}});
+</script>
+</body>
+</html>
